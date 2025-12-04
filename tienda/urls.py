@@ -22,4 +22,5 @@ urlpatterns = [
     # ¡ESTAS SON LAS NUEVAS QUE FALTABAN!
     path('pago-exitoso/', views.pago_exitoso, name='pago_exitoso'),
     path('pago-fallido/', views.pago_fallido, name='pago_fallido'),
+    path('checkout/', views.checkout, name='guardar_datos_envio'),
 ]

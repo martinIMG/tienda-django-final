@@ -30,8 +30,15 @@ class Producto(models.Model):
 class Pedido(models.Model):
     usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE, null=True, blank=True)
     fecha = models.DateTimeField(auto_now_add=True)
+    # Le agregamos help_text solo para molestar a Django y que detecte algo
     total = models.IntegerField(default=0)
     estado = models.CharField(max_length=20, default='PENDIENTE')
+    direccion = models.CharField(max_length=255, default='Retiro en Tienda')
+    telefono = models.CharField(max_length=20, default='000000000')
+    # -----------------------------------
+
+    def __str__(self):
+        return f"Pedido #{self.id} - {self.estado}"
 
 class DetallePedido(models.Model):
     pedido = models.ForeignKey(Pedido, on_delete=models.CASCADE)
